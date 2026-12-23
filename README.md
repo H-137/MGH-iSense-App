@@ -1,50 +1,34 @@
-# iSense Curator · intake prototype (UI VII final)
+# iSense Curator
 
-A clickable prototype of the iSense Curator bedside intake for White 6, built from the MGB v3 question set. It's plain HTML, CSS and JavaScript, with no framework and no build step.
+An offline intake prototype designed for an iPad in landscape (1194 × 834) or a desktop browser.
 
-## Run it
+## Build
 
-- **Quickest:** open `index.html` in a browser (double-click it). Everything works from disk.
-- **On an iPad or for a group:** serve the folder from any static host, for example `python3 -m http.server 8000` in this folder, then open `http://<your-computer>:8000` on the iPad. In Safari, use **Share › Add to Home Screen** to get a full-screen app icon.
-- **Hide the demo controls** (example answers, reset): add `?demo=0` to the address, e.g. `index.html?demo=0`.
+Run either command from the project root with Python 3.8 or newer. All assets are included. No package installation or network access is needed.
 
-It needs no network: the fonts and the animation player are in the folder.
+- `python3 build.py` creates a standalone file. Open `dist/iSense-Curator.html` in a browser.
+- `python3 build_stack.py` creates a multi-file site in `dist/stack/`. Serve that directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/stack` and open http://127.0.0.1:8000/.
 
-## What's inside
+Edit the templates, styles and JavaScript in `src/`. SVGs and fonts live in `assets/`, with font licenses in `assets/fonts/`. Generated files in `dist/` are ignored by Git.
 
-```
-index.html            markup: app bar, bed banner, step rail, main area, action bar, overlays
-css/styles.css        all styles; theme tokens at the top (light + dark), phone layout at the bottom
-js/app.js             questions, state, navigation, live timer, privacy check, summary sheet
-js/animations.js      Lottie animations (JSON) and a small mount() helper
-vendor/lottie_light.min.js   lottie-web 5.12.2, SVG player (MIT, see vendor/lottie-web-LICENSE.md)
-fonts/                EB Garamond and Funnel Sans, woff2 (SIL Open Font License)
-```
+## What's in this build
+1. **Print and review page, fixed.** The sheet is a true US Letter page (8.5 × 11 in) at real print sizes, and the preview is that page scaled (Fit width, Whole page, 100%). Type shrinks a step at a time if a long intake would spill onto a second page. Print stylesheet included. Q numbering on the review aside now matches the questions.
+   - **Mark if important.** Tap any line on the sheet preview to mark it. Marked lines print bold with a "!" and repeat in an **Important** box at the top, with an optional short note (80 characters) printed large.
+2. **Optional free text, coded.** One component on every step: field, character count, where it lands on the sheet, and the live PHI check. Q6 gained the same field so every question has one.
+3. **Live PHI check, standardized.** Every typed field (name, person line, routine lines, all free text, nurse notes, important note) runs the same on-device check as you type: names, last names, places, addresses, dates, record numbers, phone and email, ages over 89. A flag offers **Remove it** or **It's not PHI**. Until the nurse decides, flagged words are left off the sheet and are not written to storage. The top-bar pill and side-nav dots show any open flags on every screen, and printing waits until they're resolved and the nurse ticks the pre-print check.
+4. **All done screen.** Same shell as the rest of the workflow: all steps done, a before-the-first-night checklist, intake times, and a comfort-bag pick list held in memory only (no patient details) until a new intake starts.
 
-## Behaviour
+## Privacy and MGB Digital review
+- No network calls. A Content-Security-Policy in the page blocks all connections; fonts and icons are inlined.
+- No camera, microphone, location or photo permissions. No backend.
+- The current intake is kept in this browser's localStorage only, so a reload doesn't lose it, and is cleared on **Print and clear**, **Cancel** and **Stop intake**.
+- The PHI check is rule-based (patterns plus short word lists in `src/phi.js`). It will miss some things and flag some harmless capitalized words; the nurse decides either way.
 
-- **Any order:** tap any step in the left rail. Back, Next, Skip and Stop intake also work. The rail marks each question answered, skipped or not yet asked.
-- **Live timer:** starts at Begin (or the first question you open), runs against the 5:00 target, turns amber at 4:30 and red after 5:00, and stops at Close.
-- **Sent to:** each question's side panel shows where every answer goes: Summary, Cart or Avoid list.
-- **Privacy check:** Q3's note flags place names and proper names as you type. "Remove it" rewrites them out.
-- **Summary:** "Create summary" builds the Get to know me sheet from the answers. "Hand off · wipe bed" clears everything after a confirmation.
-- **No storage:** answers live in memory only and clear on reload. Nothing is sent anywhere.
+## Libraries
+None at runtime. Fonts (SIL Open Font License), inlined: EB Garamond 5.x and Funnel Sans via @fontsource. Brand marks and icons are taken from the Figma file.
 
-## Animations (Lottie)
+## Source
+`src/` holds `index.html`, `styles.css`, `phi.js` (PHI check), `data.js` (steps, fields and answer-to-sheet rules), `app.js` (screens). `python3 build.py` inlines them into `dist/iSense-Curator.html`.
 
-There are three, kept small so they don't slow the intake:
-
-| Where | Animation | Length |
-|---|---|---|
-| "Answered" pill on a question | a check draws in the first time a question gets an answer | 0.5 s |
-| Close › Create summary | the sheet builds itself (page, header, lines, check badge) before the summary opens | 1.4 s |
-| Wipe bed toast | a check draws in next to "Bed 120A wiped" | 0.5 s |
-
-The animations are Lottie JSON written in `js/animations.js`. You can swap any of them for one exported from After Effects or LottieFiles by replacing the matching object (`check` or `buildSheet`). Their colours come from the theme tokens in CSS, so they follow light and dark mode. With **Reduce motion** on, the animations are skipped and the end state shows straight away.
-
-## Changes from the Claude artifact version
-
-- Split into separate HTML, CSS and JS files, with its own `<head>`, viewport and iPad home-screen tags, plus the base reset the artifact host used to supply.
-- Fonts and lottie-web are bundled locally instead of loaded from Google Fonts or a CDN, so it runs offline.
-- Added the three Lottie animations above, and a `?demo=0` switch for the demo bar.
-- The questions, wording and behaviour are unchanged.
+## Walkthrough
+On **Before you start**, tap **Load sample answers** to fill the intake with Sam's answers from the design file (it includes "Dorchester", so the PHI flag shows on Q3).
