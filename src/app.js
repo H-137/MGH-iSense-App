@@ -136,13 +136,11 @@
   function pillHTML() {
     var n = flagIds().length;
     if (n) return '<button class="pill-privacy warn" data-act="goto-flag" id="pill">' + icon('warning') + 'Check ' + n + ' typed note' + (n > 1 ? 's' : '') + ' · not saved yet</button>';
-    if (S.step === 'setup') return '';
-    return '<span class="pill-privacy" id="pill">' + icon('lock') + 'No PHI stored · on-device only</span>';
+    return '';
   }
   function topnav() {
     return '<header><div class="appbar">' + I.brandmark.replace('<svg', '<svg class="brandmark" role="img" aria-label="Mass General Brigham"') +
-      '<span class="vsep"></span><span class="appname">iSense Curator</span><span class="spacer"></span><span id="pill-slot">' + pillHTML() + '</span>' +
-      (S.step === 'setup' ? '' : '<span class="unit">White 6</span>') + '</div>' +
+      '<span class="vsep"></span><span class="appname">iSense Curator</span><span class="spacer"></span><span id="pill-slot">' + pillHTML() + '</span></div>' +
       '<div class="banner"><b>Bed 120A</b><span class="sep"></span><span><span class="k">Likes to be called</span><b id="bn-name">' + esc(S.step === 'done' ? '—' : (prefName() || '—')) + '</b></span>' +
       '<span class="sep"></span><span><span class="k">Answering</span><b>' + esc(S.step === 'done' ? '—' : answering()) + '</b></span><span class="spacer"></span>' +
       '<span class="step">' + esc(bannerStep()) + '</span>' + timerHTML() + '</div></header>';
