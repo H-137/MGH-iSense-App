@@ -141,7 +141,7 @@
   function topnav() {
     return '<header><div class="appbar">' + I.brandmark.replace('<svg', '<svg class="brandmark" role="img" aria-label="Mass General Brigham"') +
       '<span class="vsep"></span><span class="appname">iSense Curator</span><span class="spacer"></span><span id="pill-slot">' + pillHTML() + '</span></div>' +
-      '<div class="banner"><b>Bed 120A</b><span class="sep"></span><span><span class="k">Likes to be called</span><b id="bn-name">' + esc(S.step === 'done' ? '—' : (prefName() || '—')) + '</b></span>' +
+      '<div class="banner"><span><span class="k">Likes to be called</span><b id="bn-name">' + esc(S.step === 'done' ? '—' : (prefName() || '—')) + '</b></span>' +
       '<span class="sep"></span><span><span class="k">Answering</span><b>' + esc(S.step === 'done' ? '—' : answering()) + '</b></span><span class="spacer"></span>' +
       '<span class="step">' + esc(bannerStep()) + '</span>' + timerHTML() + '</div></header>';
   }
@@ -366,7 +366,7 @@
     var ruleCount = Math.max(1, 3 - notes.length - (marked.length || impNote ? 1 : 0));
     return '<div class="sheet' + (interactive ? ' interactive' : '') + '">' +
       '<div class="sh-head">' + I.logo.replace('<svg', '<svg class="logo" role="img" aria-label="Mass General Brigham"') +
-      '<div class="title"><h1>Get to know me…</h1><div class="sub">White 6 · Bed 120A · from iSense intake, ' + esc(date) + '</div></div>' +
+      '<div class="title"><h1>Get to know me…</h1><div class="sub">White 6 · from iSense intake, ' + esc(date) + '</div></div>' +
       '<div class="meta"><div class="app">iSense Curator</div><div class="by">' + esc(whoLine()) + '</div>' +
       (S.started ? '<div class="by">Intake time ' + fmtDur((S.ended || Date.now()) - S.started) + ' \u00b7 target 5:00</div>' : '') + '</div></div>' +
       '<div class="sh-name"><span class="k">I like to be called</span>' + (name ? '<span class="v">' + esc(name) + '</span>' : '<span class="v askme" style="font-size:30px">Ask me</span>') + (say ? '<span class="say">' + esc(say) + '</span>' : '') + '</div>' +
@@ -472,7 +472,7 @@
       }).join('') + '</div>' +
       (d ? '<div class="label" style="margin-top:6px">This intake</div><div class="stats"><div class="stat"><span>Started</span><b>' + fmtTime(d.started) + '</b></div><div class="stat"><span>Ended</span><b>' + fmtTime(d.ended) + '</b></div>' +
         '<div class="stat"><span>Duration · target 5:00</span><b class="' + (d.dur > 300000 ? 'over' : '') + '">' + fmtDur(d.dur) + '</b></div></div>' : '');
-    var aside = d ? asideCard('Comfort bag · pick list', '<p style="font-size:12.5px;color:var(--gray)">Bed 120A. No patient details. Gone when you start a new intake.</p>' + cartList(d.cart, 'done')) +
+    var aside = d ? asideCard('Comfort bag · pick list', '<p style="font-size:12.5px;color:var(--gray)">No patient details. Gone when you start a new intake.</p>' + cartList(d.cart, 'done')) +
       (d.avoid.length ? asideCard('Avoid list', d.avoid.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('')) : '') : '';
     aside += '<div class="card"><div class="label" style="display:flex;align-items:center;gap:8px">' + icon('lock') + 'Cleared from this iPad</div><p>Answers, typed notes and the sheet are no longer stored here. Nothing was sent anywhere.</p></div>';
     var actions = '<span class="spacer"></span>' + btn('new', 'Start a new intake', { primary: true });

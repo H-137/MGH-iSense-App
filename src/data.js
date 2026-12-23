@@ -228,7 +228,7 @@
     };
   }
 
-  /** Sample answers from the Figma file (Sam, Bed 120A), for walkthroughs. Includes one place name so the PHI flag shows. */
+  /** Sample answers from the Figma file (Sam), for walkthroughs. Includes one place name so the PHI flag shows. */
   function demo() {
     var S = blank(), now = Date.now();
     S.step = 'q3'; S.reached = 13; S.started = now - 4 * 60000 - 52000; S.ended = now;
