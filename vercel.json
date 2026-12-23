@@ -1,0 +1,4 @@
+{
+  "buildCommand": "python3 build_stack.py",
+  "outputDirectory": "dist/stack"
+}
