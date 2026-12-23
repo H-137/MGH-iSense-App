@@ -380,7 +380,7 @@
       '<div class="sh-gen"><div class="k">General information</div><div class="sh-grid">' + gen + '</div></div>' +
       '<div class="sh-notes"><div class="k">Additional nurse notes</div>' + (notes.length ? '<ul style="list-style:none;margin:5px 0 0;padding:0">' + notes.map(function (i) { return ln(i, 'typed'); }).join('') + '</ul>' : '') +
       new Array(ruleCount + 1).join('<div class="rule"></div>') + '</div>' +
-      '<div class="sh-foot"><span>First name only. No last name, record number, birth date or address on this sheet.</span><span>Stays at the bedside · remove at discharge</span></div></div>';
+      '<div class="sh-foot"><span style="margin-left:auto">Stays at the bedside · remove at discharge</span></div></div>';
   }
   /** Shrink type a step at a time until the sheet fits on one Letter page. */
   function fitSheet(sh) {
