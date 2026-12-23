@@ -136,11 +136,13 @@
   function pillHTML() {
     var n = flagIds().length;
     if (n) return '<button class="pill-privacy warn" data-act="goto-flag" id="pill">' + icon('warning') + 'Check ' + n + ' typed note' + (n > 1 ? 's' : '') + ' · not saved yet</button>';
+    if (S.step === 'setup') return '';
     return '<span class="pill-privacy" id="pill">' + icon('lock') + 'No PHI stored · on-device only</span>';
   }
   function topnav() {
     return '<header><div class="appbar">' + I.brandmark.replace('<svg', '<svg class="brandmark" role="img" aria-label="Mass General Brigham"') +
-      '<span class="vsep"></span><span class="appname">iSense Curator</span><span class="spacer"></span><span id="pill-slot">' + pillHTML() + '</span><span class="unit">White 6</span></div>' +
+      '<span class="vsep"></span><span class="appname">iSense Curator</span><span class="spacer"></span><span id="pill-slot">' + pillHTML() + '</span>' +
+      (S.step === 'setup' ? '' : '<span class="unit">White 6</span>') + '</div>' +
       '<div class="banner"><b>Bed 120A</b><span class="sep"></span><span><span class="k">Likes to be called</span><b id="bn-name">' + esc(S.step === 'done' ? '—' : (prefName() || '—')) + '</b></span>' +
       '<span class="sep"></span><span><span class="k">Answering</span><b>' + esc(S.step === 'done' ? '—' : answering()) + '</b></span><span class="spacer"></span>' +
       '<span class="step">' + esc(bannerStep()) + '</span>' + timerHTML() + '</div></header>';
@@ -178,10 +180,7 @@
       (su.participate === 'Not today' ? '' :
         section('3 · Who is answering', chips('setup.who', ['Patient', 'Caregiver with patient', 'Caregiver for patient'], { single: true })) +
         section('4 · Interpreter', chips('setup.interp', ['Not needed', 'In person', 'Video or phone'], { single: true })));
-    var aside = '<div class="card"><div class="label" style="display:flex;align-items:center;gap:8px">' + icon('shield', 'ic16') + 'Privacy on this iPad</div>' +
-      '<div class="bul">One intake at a time. Cleared when the sheet prints.</div><div class="bul">First name or nickname only.</div><div class="bul">Every typed note is checked for names and places as you type.</div></div>' +
-      asideCard('Every answer sent to', '<div class="legend">' + tag('Summary') + 'Get to know me sheet</div><div class="legend">' + tag('Cart') + 'Item for the comfort kit</div><div class="legend">' + tag('Avoid list') + 'What not to offer</div>') +
-      asideCard('Walkthrough', '<p>Fill every step with the sample answers from the design file (Sam, Bed 120A).</p><button class="linkbtn" data-act="demo">Load sample answers</button>');
+    var aside = asideCard('Every answer sent to', '<div class="legend">' + tag('Summary') + 'Get to know me sheet</div><div class="legend">' + tag('Cart') + 'Item for the comfort kit</div><div class="legend">' + tag('Avoid list') + 'What not to offer</div>');
     var ready = su.participate && (su.participate === 'Not today' || (su.who && su.interp));
     var actions = btn('cancel', 'Cancel') + '<span class="spacer"></span>' +
       (su.participate === 'Not today' ? btn('not-today', 'Close · reassess next shift', { primary: true, noArrow: true }) :

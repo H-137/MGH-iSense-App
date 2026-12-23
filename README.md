@@ -29,6 +29,3 @@ None at runtime. Fonts (SIL Open Font License), inlined: EB Garamond 5.x and Fun
 
 ## Source
 `src/` holds `index.html`, `styles.css`, `phi.js` (PHI check), `data.js` (steps, fields and answer-to-sheet rules), `app.js` (screens). `python3 build.py` inlines them into `dist/iSense-Curator.html`.
-
-## Walkthrough
-On **Before you start**, tap **Load sample answers** to fill the intake with Sam's answers from the design file (it includes "Dorchester", so the PHI flag shows on Q3).
